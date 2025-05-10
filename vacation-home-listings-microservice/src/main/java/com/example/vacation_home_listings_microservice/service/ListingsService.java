@@ -33,4 +33,5 @@ public class ListingsService {
     public void deleteById(String id) {
         listingsRepository.deleteById(id);
     }
+
 }

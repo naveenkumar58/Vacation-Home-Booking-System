@@ -3,7 +3,6 @@ package com.example.vacation_home_listings_microservice.entity;
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 public class Review {
     @Id

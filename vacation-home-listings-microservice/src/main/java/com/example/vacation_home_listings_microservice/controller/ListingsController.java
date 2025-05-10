@@ -1,5 +1,6 @@
 package com.example.vacation_home_listings_microservice.controller;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
@@ -37,6 +39,15 @@ public class ListingsController {
     public List<Review> getListingReviews(@PathVariable String listingId) {
         Listings listing = listingsService.findById(listingId).orElse(null);
         return listing.getReviews();
+    }
+
+    @PutMapping("review/{listingId}")
+    public void addReview(@PathVariable String listingId, @RequestBody Review review) {
+        Listings listing = listingsService.findById(listingId).orElse(null);
+        review.setListing_id(listingId);
+        review.setDate(LocalDateTime.now());
+        listing.getReviews().add(review);
+        listingsService.saveListing(listing);
     }
 
     @GetMapping
