@@ -34,4 +34,6 @@ public class ListingsService {
         listingsRepository.deleteById(id);
     }
 
+    
+
 }
