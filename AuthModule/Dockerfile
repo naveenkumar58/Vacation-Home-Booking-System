@@ -10,7 +10,8 @@ WORKDIR /code
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
-    netcat gcc postgresql-client libpq-dev
+    netcat-openbsd gcc postgresql-client libpq-dev
+
 
 # Install dependencies
 COPY requirements.txt /code/
