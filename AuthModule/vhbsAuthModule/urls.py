@@ -3,7 +3,5 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('vhbsAuthModule.authmodusers.urls')),
-
+    path('auth/', include('authmodusers.urls')),  # ← This line is important
 ]
-
