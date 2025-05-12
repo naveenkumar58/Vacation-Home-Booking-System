@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import com.example.vacation_home_listings_microservice.entity.Listings;
+import com.example.vacation_home_listings_microservice.entity.Review;
 import com.example.vacation_home_listings_microservice.repository.ListingsRepository;
 
 @Component
@@ -33,7 +34,5 @@ public class ListingsService {
     public void deleteById(String id) {
         listingsRepository.deleteById(id);
     }
-
-    
 
 }

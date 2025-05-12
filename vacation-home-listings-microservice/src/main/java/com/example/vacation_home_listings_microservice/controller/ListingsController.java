@@ -3,6 +3,7 @@ package com.example.vacation_home_listings_microservice.controller;
 import java.time.LocalDateTime;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.vacation_home_listings_microservice.entity.Listings;
 import com.example.vacation_home_listings_microservice.entity.Review;
+import com.example.vacation_home_listings_microservice.service.IdGenerator;
 import com.example.vacation_home_listings_microservice.service.ListingsService;
 import com.mongodb.client.result.UpdateResult;
 
@@ -34,6 +36,9 @@ public class ListingsController {
 
     @Autowired
     private MongoTemplate mongoTemplate;
+
+    @Autowired
+    private IdGenerator reviewIdGenerator;
 
     @GetMapping("id/{listingId}")
     public Listings getListingById(@PathVariable String listingId) {
@@ -85,6 +90,7 @@ public class ListingsController {
         Listings listing = listingsService.findById(listingId).orElse(null);
         review.setListing_id(listingId);
         review.setDate(LocalDateTime.now());
+        review.setId(reviewIdGenerator.getReviewNextId());
         listing.getReviews().add(review);
         listingsService.saveListing(listing);
     }
@@ -103,10 +109,20 @@ public class ListingsController {
     }
 
     @DeleteMapping("review-id/{reviewId}")
-    public boolean deleteReviewByName(@PathVariable String reviewId) {
+    public boolean deleteReviewById(@PathVariable String reviewId) {
         Query query = Query.query(Criteria.where("reviews._id").is(reviewId));
 
         Update update = new Update().pull("reviews", Query.query(Criteria.where("_id").is(reviewId)));
+
+        UpdateResult result = mongoTemplate.updateFirst(query, update, "listingsAndReviews");
+        return true;
+    }
+
+    @DeleteMapping("reviewer-name/{reviewerName}")
+    public boolean deleteReviewByName(@PathVariable String reviewerName) {
+        Query query = Query.query(Criteria.where("reviews.reviewer_name").is(reviewerName));
+
+        Update update = new Update().pull("reviews", Query.query(Criteria.where("reviewer_name").is(reviewerName)));
 
         UpdateResult result = mongoTemplate.updateFirst(query, update, "listingsAndReviews");
         return true;
