@@ -1,12 +1,12 @@
-print("Starting the Admin CLI tool...")
-
 import argparse
+import requests
 
-def simulate_api_call(endpoint, method="GET", data=None):
-    print(f"\n🔧 Simulating {method} request to {endpoint}")
-    if data:
-        print(f"📦 Sending data: {data}")
-    print("✅ Response: Success (simulated)\n")
+def real_api_call(endpoint, method="GET", data=None):
+    url = f"http://localhost:5000{endpoint}"  # backend api
+    response = requests.request(method, url, json=data)
+    print(f"\n📡 {method} {url}")
+    print(f"🧾 Status: {response.status_code}")
+    print(f"📬 Response: {response.text}\n")
 
 def list_users_func(args):
     print("Listing all users...")
@@ -16,30 +16,30 @@ def review_user_func(args):
     
 # User actions
 def suspend_user(args):
-    simulate_api_call(f"/users/{args.user_id}/suspend", "POST")
+    real_api_call(f"/users/{args.user_id}/suspend", "POST")
 
 def reinstate_user(args):
-    simulate_api_call(f"/users/{args.user_id}/reinstate", "POST")
+   real_api_call(f"/users/{args.user_id}/reinstate", "POST")
 
 # Listing actions
 def approve_listing(args):
-    simulate_api_call(f"/listings/{args.listing_id}/approve", "POST")
+    real_api_call(f"/listings/{args.listing_id}/approve", "POST")
 
 def reject_listing(args):
-    simulate_api_call(f"/listings/{args.listing_id}/reject", "POST", {"reason": args.reason})
+    real_api_call(f"/listings/{args.listing_id}/reject", "POST", {"reason": args.reason})
 
 # Review actions
 def flag_review(args):
-    simulate_api_call(f"/reviews/{args.review_id}/flag", "POST", {"reason": args.reason})
+    real_api_call(f"/reviews/{args.review_id}/flag", "POST", {"reason": args.reason})
 
 def delete_review(args):
-    simulate_api_call(f"/reviews/{args.review_id}/delete", "DELETE")
+    real_api_call(f"/reviews/{args.review_id}/delete", "DELETE")
 
 # API testing
 def test_api(args):
     import json
     data = json.loads(args.data) if args.data else None
-    simulate_api_call(args.endpoint, args.method.upper(), data)
+    real_api_call(args.endpoint, args.method.upper(), data)
 
 def main():
     parser = argparse.ArgumentParser(description="🛠 Admin CLI Tool")
