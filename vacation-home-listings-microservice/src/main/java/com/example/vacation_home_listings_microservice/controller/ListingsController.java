@@ -3,9 +3,9 @@ package com.example.vacation_home_listings_microservice.controller;
 import java.time.LocalDateTime;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
@@ -13,6 +13,7 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.vacation_home_listings_microservice.entity.Listings;
@@ -81,8 +82,9 @@ public class ListingsController {
     }
 
     @GetMapping
-    public List<Listings> getAll() {
-        return listingsService.getAll();
+    public List<Listings> getListings(@RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return listingsService.getListings(page, size).getContent();
     }
 
     @PutMapping("/{listingId}")

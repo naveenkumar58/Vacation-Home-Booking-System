@@ -4,10 +4,11 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Component;
 
 import com.example.vacation_home_listings_microservice.entity.Listings;
-import com.example.vacation_home_listings_microservice.entity.Review;
 import com.example.vacation_home_listings_microservice.repository.ListingsRepository;
 
 @Component
@@ -19,9 +20,14 @@ public class ListingsService {
         return listingsRepository.findById(id);
     }
 
-    public List<Listings> getAll() {
-        return listingsRepository.findAll();
+    // public List<Listings> getAll() {
+    //     return listingsRepository.findAll();
+    // }
+
+    public Page<Listings> getListings(int page, int size) {
+        return listingsRepository.findAll(PageRequest.of(page, size));
     }
+
 
     public Listings findByListingName(String name) {
         return listingsRepository.findByName(name);
