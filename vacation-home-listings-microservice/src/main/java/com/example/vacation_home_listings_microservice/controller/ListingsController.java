@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.vacation_home_listings_microservice.entity.LisitingProjection;
 import com.example.vacation_home_listings_microservice.entity.Listings;
 import com.example.vacation_home_listings_microservice.entity.Review;
 import com.example.vacation_home_listings_microservice.service.IdGenerator;
@@ -44,6 +44,12 @@ public class ListingsController {
     @GetMapping("id/{listingId}")
     public Listings getListingById(@PathVariable String listingId) {
         return listingsService.findById(listingId).orElse(null);
+    }
+
+    @GetMapping("overview")
+    public List<LisitingProjection> getLisitingProjection(@RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return listingsService.getListingProjection(page, size).getContent();
     }
 
     @GetMapping("name/{listingName}")
