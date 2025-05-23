@@ -4,4 +4,8 @@ public interface LisitingProjection {
     String getName();
 
     float getPrice();
+
+    Image getImages();
+
+    Address getAddress();
 }
