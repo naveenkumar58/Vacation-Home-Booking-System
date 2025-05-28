@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
@@ -39,7 +40,7 @@ public class ListingsController {
     private MongoTemplate mongoTemplate;
 
     @Autowired
-    private IdGenerator reviewIdGenerator;
+    private IdGenerator idGenerator;
 
     @GetMapping("id/{listingId}")
     public Listings getListingById(@PathVariable String listingId) {
@@ -93,18 +94,32 @@ public class ListingsController {
         return listingsService.getListings(page, size).getContent();
     }
 
+    @GetMapping("/search")
+    public List<Listings> searchProducts(@RequestParam String name) {
+        return listingsService.searchByName(name);
+    }
+
+    @GetMapping("/sorted")
+    public Page<Listings> getSortedProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "asc") String order) {
+        return listingsService.getProductsSortedByPrice(page, size, order);
+    }
+
     @PutMapping("/{listingId}")
     public void addReviewByListingId(@PathVariable String listingId, @RequestBody Review review) {
         Listings listing = listingsService.findById(listingId).orElse(null);
         review.setListing_id(listingId);
         review.setDate(LocalDateTime.now());
-        review.setId(reviewIdGenerator.getReviewNextId());
+        review.setId(idGenerator.getReviewNextId());
         listing.getReviews().add(review);
         listingsService.saveListing(listing);
     }
 
     @PostMapping
     public Listings saveListing(@RequestBody Listings listing) {
+        listing.setId(idGenerator.getListingNextId());
         listingsService.saveListing(listing);
         return listing;
     }
