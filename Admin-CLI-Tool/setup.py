@@ -1,7 +1,7 @@
 from setuptools import setup
 from rich import print
 
-print("[bold green]✅ User suspended successfully![/bold green]")
+print("[bold green] User suspended successfully![/bold green]")
 print("[yellow]Calling API...[/yellow]")
 
 setup(

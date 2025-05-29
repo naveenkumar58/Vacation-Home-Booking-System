@@ -29,7 +29,8 @@ class LoginView(ObtainAuthToken):
         return Response({
             'token': token.key,
             'user_id': token.user_id,
-            'username': token.user.username
+            'username': token.user.username,
+            'is_staff':token.user.is_staff
         })
 
 @api_view(['GET'])
