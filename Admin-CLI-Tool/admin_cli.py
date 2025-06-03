@@ -3,29 +3,39 @@ import json
 from tabulate import tabulate
 from colorama import Fore, Style, init
 
-# Initialize colorama
+# Initialize colorama for automatic reset after printing colored text
 init(autoreset=True)
 
-# Base URLs
+# Base URLs for authentication and listings services
 AUTH_BASE_URL = "http://localhost:8000"
 LISTINGS_BASE_URL = "http://localhost:9090/listings"
 
+# ========== Utility Function ==========
+
 def make_api_call(base_url, endpoint, method="GET", data=None, headers=None):
     """
-    Perform an HTTP request and return the response.
+    Generic helper to make API calls to given service endpoints.
     """
     url = f"{base_url}{endpoint}"
     try:
         response = requests.request(method, url, json=data, headers=headers)
+
+        # Debug output for requests
         print(f"\n{method} {url}")
         print(f"Status: {response.status_code}")
         print(f"Response: {response.text}\n")
         return response
     except requests.exceptions.RequestException as e:
+        # Handle failed requests gracefully
         print(Fore.RED + f"Request failed: {e}")
         return None
 
+# ========== Command Table Display ==========
+
 def show_command_table():
+    """
+    Displays a styled menu of all available admin CLI commands.
+    """
     print(Fore.LIGHTCYAN_EX + "\nAdmin Commands\n")
     headers = ["Option", "Action", "Description"]
     table = [
@@ -41,7 +51,12 @@ def show_command_table():
     ]
     print(tabulate(table, headers=headers, tablefmt="fancy_grid"))
 
+# ========== Help Menu ==========
+
 def help_menu():
+    """
+    Show detailed help instructions for each command.
+    """
     help_options = {
         "1": ("Delete a user", "Choose option 1 from main menu. Enter user ID to delete that user."),
         "2": ("Add a user", "Choose option 2 from main menu. Enter username, email, and password."),
@@ -55,6 +70,7 @@ def help_menu():
     }
 
     while True:
+        # Show options
         print("\nWhat do you want help with? Choose an option:")
         for key in sorted(help_options.keys(), key=int):
             print(f"{key}) {help_options[key][0]}")
@@ -68,7 +84,12 @@ def help_menu():
         else:
             print("Invalid choice. Please pick a valid option.")
 
+# ========== Auth Flow ==========
+
 def auth_flow():
+    """
+    Handles admin login and registration. Validates if user is staff.
+    """
     while True:
         print("\nWelcome to Admin CLI")
         print("1  Login")
@@ -77,11 +98,12 @@ def auth_flow():
 
         choice = input("Pick an option: ").strip()
 
+        # Login block
         if choice == "1":
             username = input("Username: ")
             password = input("Password: ")
-
             data = {"username": username, "password": password}
+
             response = make_api_call(AUTH_BASE_URL, "/auth/login/", "POST", data)
             if response and response.status_code == 200:
                 data = response.json()
@@ -94,6 +116,7 @@ def auth_flow():
             else:
                 print(Fore.RED + "Login failed. Try again.")
 
+        # Admin registration block
         elif choice == "2":
             print("Registering a new Admin")
             username = input("Username: ")
@@ -116,11 +139,15 @@ def auth_flow():
 
         elif choice == "0":
             return None
-
         else:
             print("Invalid choice. Try again.")
 
+# ========== Main Program Loop ==========
+
 def main():
+    """
+    Entry point for the CLI. Loops through admin commands after login.
+    """
     logged_in = auth_flow()
     if not logged_in:
         print("Exiting CLI. Goodbye.")
@@ -129,10 +156,12 @@ def main():
     while True:
         choice = input("\nEnter your choice (0-8): ").strip()
 
+        # Delete user'
         if choice == "1":
             user_id = input("Enter the user ID to delete: ")
             make_api_call(AUTH_BASE_URL, f"/auth/delete-user/{user_id}/", "DELETE")
 
+        # Add user
         elif choice == "2":
             print("Adding a new user")
             username = input("Username: ")
@@ -141,14 +170,17 @@ def main():
             data = {"username": username, "email": email, "password": password}
             make_api_call(AUTH_BASE_URL, "/auth/register/", "POST", data)
 
+        # List users
         elif choice == "3":
             print("Fetching all users...")
             make_api_call(AUTH_BASE_URL, "/auth/users/", "GET")
 
+        # Delete review
         elif choice == "4":
             review_id = input("Enter the review ID to remove: ")
             make_api_call(LISTINGS_BASE_URL, f"/review-id/{review_id}", "DELETE")
 
+        # Custom API test mode
         elif choice == "5":
             print("\n=== Custom API Tester ===")
             method = input("Enter HTTP method (GET, POST, PUT, DELETE): ").strip().upper()
@@ -160,7 +192,7 @@ def main():
             use_headers = input("Add custom headers? (y/n): ").strip().lower()
             if use_headers == "y":
                 while True:
-                    key = input("Header Key (or just press enter to stop): ").strip()
+                    key = input("Header Key (or press enter to stop): ").strip()
                     if not key:
                         break
                     value = input(f"Value for '{key}': ").strip()
@@ -168,18 +200,17 @@ def main():
 
             data = None
             if method in ["POST", "PUT", "PATCH"]:
-                print("\nYou can either enter raw JSON or build key-value pairs interactively.")
-                data_mode = input("Choose input mode (1 for raw JSON, 2 for key-value pairs): ").strip()
-                
+                print("\nEnter request data:")
+                data_mode = input("1 = raw JSON, 2 = key-value pairs: ").strip()
+
                 if data_mode == "1":
                     raw_json = input("Enter JSON data: ").strip()
                     try:
                         data = json.loads(raw_json)
                     except json.JSONDecodeError:
-                        print(Fore.RED + "Invalid JSON. Skipping data.")
+                        print(Fore.RED + "Invalid JSON.")
                 elif data_mode == "2":
                     data = {}
-                    print("Enter key-value pairs (press Enter with no key to finish):")
                     while True:
                         key = input("Key: ").strip()
                         if not key:
@@ -192,13 +223,6 @@ def main():
                         data[key] = parsed_value
 
             print("\n📤 Sending Request...")
-            print(f"Method: {method}")
-            print(f"URL: {base_url}{endpoint}")
-            if headers:
-                print(f"Headers: {headers}")
-            if data:
-                print(f"Data: {json.dumps(data, indent=2)}")
-
             try:
                 response = requests.request(method, f"{base_url}{endpoint}", json=data, headers=headers)
                 print(f"\n✅ Status: {response.status_code}")
@@ -211,6 +235,7 @@ def main():
             except requests.exceptions.RequestException as e:
                 print(Fore.RED + f"Request failed: {e}")
 
+        # Add listing
         elif choice == "6":
             print("Adding a new listing...")
             name = input("Name: ").strip()
@@ -251,13 +276,16 @@ def main():
 
             make_api_call(LISTINGS_BASE_URL, "", "POST", listing_data)
 
+        # Delete listing
         elif choice == "7":
             listing_id = input("Enter the listing ID to delete: ")
             make_api_call(LISTINGS_BASE_URL, f"/id/{listing_id}", "DELETE")
 
+        # Help screen
         elif choice == "8":
             help_menu()
 
+        # Exit program
         elif choice == "0":
             print("Exiting Admin CLI. Goodbye.")
             break
@@ -265,5 +293,8 @@ def main():
         else:
             print("Invalid option. Try again.")
 
+# ========== Run ==========
+
 if __name__ == "__main__":
     main()
+
