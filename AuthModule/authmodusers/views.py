@@ -29,7 +29,8 @@ class LoginView(ObtainAuthToken):
         return Response({
             'token': token.key,
             'user_id': token.user_id,
-            'username': token.user.username
+            'username': token.user.username,
+            'is_staff': token.user.is_staff
         })
 
 @api_view(['GET'])
@@ -40,7 +41,7 @@ def profile_view(request):
         "email": request.user.email
     })
 
-# ✅ All Users View (Authenticated)
+# All Users View (Authenticated)
 class GetAllUsersView(APIView):
     permission_classes = [AllowAny]
 
@@ -49,7 +50,7 @@ class GetAllUsersView(APIView):
         return Response(users, status=status.HTTP_200_OK)
 
 @api_view(['DELETE'])
-@permission_classes([AllowAny])  # Only staff/admin users can delete
+@permission_classes([IsAdminUser])  # Only staff/admin users can delete
 def delete_user(request, user_id):
     try:
         user = User.objects.get(pk=user_id)

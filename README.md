@@ -1,10 +1,10 @@
-# 🏠 Distributed Vacation Home Booking System – Group 03
+# Distributed Vacation Home Booking System – Group 03
 
 A distributed system designed for managing vacation home listings, bookings, user authentication, and administrative tools.
 
 ---
 
-## 📦 Modules Overview
+## Modules Overview
 
 ### 1. **Authentication Module (Aarij)**  
 Built with **Django** and **PostgreSQL**, this microservice provides:
@@ -23,14 +23,14 @@ User interface for managing backend data and visualizing bookings.
 
 ---
 
-## 🔐 Auth Module API
+## Auth Module API
 
-### ✈️ Base URL
+### Base URL
 ```
 http://localhost:8000/
 ```
 
-### ✉️ Endpoints
+### Endpoints
 
 #### 1. Register
 **POST** `/register/`
@@ -63,7 +63,7 @@ Authorization: Token <your_token>
 
 ---
 
-## 🛠️ Local Development (Dockerized)
+## Local Development (Dockerized)
 
 ### Requirements:
 - Docker
@@ -77,7 +77,7 @@ docker-compose up --build
 
 ---
 
-## 🪨 Tech Stack
+## Tech Stack
 - Django 5.2
 - PostgreSQL 15
 - Docker & Docker Compose
@@ -95,19 +95,19 @@ docker-compose up --build
 
 ---
 
-## 🔄 Status
+## Status
 - [x] Auth module 100% complete and deployed
 - [ ] Awaiting integration with CLI and Booking modules
 - [ ] Testing full system
 
 ---
 
-## 📄 License
+## License
 This project is for educational purposes under Hochschule Rhein-Waal guidelines.
 
 ---
 
-## 📚 Notes
+## Notes
 Make sure `.env` file contains correct DB credentials if you're running the service manually. The default database is PostgreSQL, set to run on port `5432`.
 
 ---
