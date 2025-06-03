@@ -1,4 +1,5 @@
 from django.urls import path
+
 from .views import delete_own_account
 from .views import (
     RegisterView,
