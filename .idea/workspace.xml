@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="NONE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="930de70d-e4a3-457b-ae0f-fec28b021e8c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Admin-CLI-Tool/admin_cli.py" beforeDir="false" afterPath="$PROJECT_DIR$/Admin-CLI-Tool/admin_cli.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/.env" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/docker-compose.yml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/admin.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/apps.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/migrations/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/models.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/serializers.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/tests.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/authmodusers/views.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/db.sqlite3" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/manage.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/__init__.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/asgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/settings.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/test_auth_api.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/urls.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/AuthModule/vhbsAuthModule/vhbsAuthModule/wsgi.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vacation-home-listings-microservice/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/vacation-home-listings-microservice/docker-compose.yml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 0
+}]]></component>
+  <component name="ProjectId" id="2y3FYFqrFEScM30Gh63Uc09SYNC" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "authModule",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Aarij/Desktop/VHBS/distributed-vacation-home-booking-system_group03/app-client"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="930de70d-e4a3-457b-ae0f-fec28b021e8c" name="Changes" comment="" />
+      <created>1749055397619</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1749055397619</updated>
+    </task>
+    <servers />
+  </component>
+</project>
