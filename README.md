@@ -1,115 +1,67 @@
-# Distributed Vacation Home Booking System – Group 03
+# Distributed Vacation Home Booking System
 
-A distributed system designed for managing vacation home listings, bookings, user authentication, and administrative tools.
+This is a distributed system project that includes:
 
----
+- A _Django-based authentication microservice_
 
-## Modules Overview
+A _Java Spring Boot based Listing microservice_
 
-### 1. **Authentication Module (Aarij)**  
-Built with **Django** and **PostgreSQL**, this microservice provides:
-- User **Registration**
-- User **Login** with Token authentication
-- **Protected Profile View** (accessible with valid token)
+- An _Android app client_ built with Kotlin
 
-### 2. **CLI Tools (Group Member 2)**
-Tools for command-line interaction with the backend APIs.
-
-### 3. **Booking System (Group Member 3)**
-Core module for managing property listings and vacation home bookings.
-
-### 4. **Admin Dashboard (Group Member 4)**
-User interface for managing backend data and visualizing bookings.
+- A _command-line interface (CLI)_ tool for admin operations
 
 ---
 
-## Auth Module API
+## Prerequisites
 
-### Base URL
-```
-http://localhost:8000/
-```
+Make sure the following software is installed and properly configured on your system:
 
-### Endpoints
-
-#### 1. Register
-**POST** `/register/`
-```json
-{
-  "username": "aarij",
-  "email": "aarij@example.com",
-  "password": "securepassword"
-}
-```
-**Returns:** Auth token if successful
-
-#### 2. Login
-**POST** `/login/`
-```json
-{
-  "username": "aarij",
-  "password": "securepassword"
-}
-```
-**Returns:** Auth token and user ID
-
-#### 3. Profile (Protected)
-**GET** `/profile/`
-**Headers:**
-```
-Authorization: Token <your_token>
-```
-**Returns:** Username and email of authenticated user
+- [Docker](https://www.docker.com/) – Docker Desktop should be running
+- [Visual Studio Code](https://code.visualstudio.com/)
+- [Android Studio](https://developer.android.com/studio)
+- Git
+- Python 3 (for running admincli.py)
 
 ---
 
-## Local Development (Dockerized)
+## 🚀 Build & Run Instructions
 
-### Requirements:
-- Docker
-- Docker Compose
+Follow the steps below to get the full system up and running.
 
-### Run the service:
-```bash
-docker-compose up --build
-```
-> Runs Django + PostgreSQL in containers. Auth module is served at `http://localhost:8000/`
+### 1. Clone the Git Repository in your desired directory
 
----
+git clone https://gitlab.hsrw.eu/34402/distributed-vacation-home-booking-system_group03.git
 
-## Tech Stack
-- Django 5.2
-- PostgreSQL 15
-- Docker & Docker Compose
-- REST Framework with Token Authentication
+### 2. Open the Android App
 
----
+Launch Android Studio
+Open the "app-client" folder located in the root directory of project
 
-## 👥 Team Members
-| Name     | Module              |
-|----------|---------------------|
-| Aarij    | Authentication API  |
-| Member 2 | CLI Tools           |
-| Member 3 | Booking System      |
-| Member 4 | Admin Dashboard     |
+### 3. Open Backend in VS Code
 
----
+Open the entire project root folder in Visual Studio Code
 
-## Status
-- [x] Auth module 100% complete and deployed
-- [ ] Awaiting integration with CLI and Booking modules
-- [ ] Testing full system
+### 4. Run Backend with Docker
 
----
+In the root directory (where docker-compose.yml is located), open a terminal and run:
+docker compose up --build
 
-## License
-This project is for educational purposes under Hochschule Rhein-Waal guidelines.
+### 5. Run the Android App
 
----
+In Android Studio, click Run to build and launch the app on an emulator.
 
-## Notes
-Make sure `.env` file contains correct DB credentials if you're running the service manually. The default database is PostgreSQL, set to run on port `5432`.
+### Admin CLI Usage:
 
----
+1. Run the file "admin_cli.py" located in the folder Admin-CLI-Tool folder that is located in the root directory of project.
 
-Happy Coding!
+2. You will be prompted to choose between login or signup.
+   Since no admin exists by default, select signup.
+
+3. During signup, you will be asked for an admin code.
+   Use this admin code: make_me_staff
+
+Only this valid admin code will grant admin privileges.
+
+Then you can simply Signin to admin CLI and test the Admin functions.
+
+Thankyou and Happy Testing!
