@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Full background gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#2193b0"
+                android:endColor="#6dd5ed"
+                android:angle="270" />
+        </shape>
+    </item>
+
+    <!-- Top arc overlay (raised curve) -->
+    <item android:top="0dp" android:bottom="500dp"> <!-- ✅ move the curve up -->
+        <shape android:shape="rectangle">
+            <solid android:color="#2193b0" />
+            <corners
+                android:bottomLeftRadius="300dp"
+                android:bottomRightRadius="300dp" />
+        </shape>
+    </item>
+
+</layer-list>

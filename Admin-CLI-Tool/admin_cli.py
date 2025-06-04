@@ -225,7 +225,7 @@ def main():
             print("\n📤 Sending Request...")
             try:
                 response = requests.request(method, f"{base_url}{endpoint}", json=data, headers=headers)
-                print(f"\n✅ Status: {response.status_code}")
+                print(f"\n Status: {response.status_code}")
                 try:
                     print("Response JSON:")
                     print(json.dumps(response.json(), indent=2))

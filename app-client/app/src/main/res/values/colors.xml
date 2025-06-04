@@ -1,0 +1,14 @@
+<resources>
+    <color name="teal_700">#018786</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="purple_500">#6200EE</color> <!-- Optional, for primary color -->
+    <color name="white">#FFFFFF</color>      <!-- Optional, for button text -->
+    <color name="blue_gradient">#2193b0</color>
+    <color name="Card_color">#3B7097</color>
+    <color name="button_color">#3D4040</color>
+    <color name="airline_soft_white">#F8F9FA</color>
+    <color name="airline_title_text">#212121</color>
+    <color name="airline_subtext">#6C757D</color>
+    <color name="black">#000000</color>
+    <color name="background_color">#C3C2C2</color>
+</resources>

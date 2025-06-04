@@ -1,0 +1,57 @@
+services:
+  # PostgreSQL for Django Auth
+  db:
+    image: postgres:15
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Django Authentication Microservice
+  auth_service:
+    build:
+      context: ./AuthModule
+      dockerfile: Dockerfile.auth
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./AuthModule:/code
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DJANGO_SETTINGS_MODULE=vhbsAuthModule.settings
+    depends_on:
+      - db
+
+ # MongoDB for Java Listing Microservice
+  mongodb:
+    image: mongo:6
+    container_name: vacation-home-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+  # Java Spring Boot Listing Microservice
+  listing_service:
+    build:
+      context: ./vacation-home-listings-microservice
+      dockerfile: Dockerfile.listing 
+    container_name: vacation-home-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+    environment:
+      - SPRING_DATA_MONGODB_URI=mongodb+srv://naveenkumar:gs28wvHun6PhdKfI@vacation-home-listings.c6zwhuk.mongodb.net/sample_airbnb?retryWrites=true&w=majority
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  mongo-data:

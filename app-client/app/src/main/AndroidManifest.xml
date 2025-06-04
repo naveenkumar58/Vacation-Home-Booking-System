@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.airbnbclone">
+
+    <!-- Permission to allow the app to access the internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".App"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="true"
+        android:label="Home.de"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AirbnbClone">
+
+        <!-- Custom Application class for global initialization -->
+        <!-- Network config allows HTTP (non-HTTPS) traffic during local development -->
+        <!-- Allows app data backup/restore across installs -->
+        <!-- 'Home.de' is the app name shown to users -->
+        <!-- Sets launcher icons for different screen shapes -->
+        <!-- Enables support for right-to-left languages like Arabic -->
+        <!-- Applies your custom app-wide theme -->
+
+
+
+
+
+        <!-- Launch activity: Login screen opens first -->
+        <activity android:name=".ui.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Activity for new user registration -->
+        <activity android:name=".ui.SignupActivity" />
+
+        <!-- Main app screen after login (e.g., listing feed) -->
+        <activity android:name=".ui.MainActivity" />
+
+        <!-- Activity to show listing details -->
+        <activity android:name=".ui.DetailActivity" />
+
+        <!-- Screen for viewing and managing reviews -->
+        <activity android:name=".ui.ReviewListActivity" />
+
+        <!-- Static "About" screen describing the app and developers -->
+        <activity android:name=".ui.AboutActivity" />
+
+    </application>
+</manifest>

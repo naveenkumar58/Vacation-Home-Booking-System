@@ -1,0 +1,2 @@
+rootProject.name = "AirbnbCloneApp"
+include ':app'

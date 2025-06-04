@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ffffff">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#355C7D"
+        android:title="About"
+        android:titleTextColor="@android:color/white"
+        app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
+
+    <!-- Full Vertical Scroll Container -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Team Description -->
+            <TextView
+                android:id="@+id/aboutDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Developed by:\n\n We are a team of four students who collaboratively developed the Distributed Vacation Home Booking System for our Programming Distributed Systems course at Hochschule Rhein-Waal.\n\n- Aarij built the Authentication Microservice using Django, handling secure user registration, login, and token-based authentication.\n\n- Naveen worked on the Listings and Reviews Microservice, which manages property data and user reviews with a RESTful API.\n\n- Hadees developed the CLI Tool for Administrators, enabling backend API testing and moderation of users, listings, and reviews via a command-line interface.\n\n- Ubaid was responsible for the Android App UI, ensuring a smooth and visually appealing user experience.\n\nTogether, we designed and deployed a microservices-based vacation booking system, gaining valuable experience in distributed system design, API integration, and collaborative development."
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:lineSpacingExtra="4dp"
+                android:paddingBottom="24dp" />
+
+            <!-- Project Architecture Overview Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Project Architecture Overview"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:paddingBottom="8dp"
+                android:textColor="#000000" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="horizontal">
+
+                <TableLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp">
+
+                    <TableRow>
+                        <TextView android:text="Module" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Language" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Framework / Tool" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Database" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Deployment" android:textStyle="bold" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Authentication Microservice" android:padding="6dp" />
+                        <TextView android:text="Python" android:padding="6dp" />
+                        <TextView android:text="Django" android:padding="6dp" />
+                        <TextView android:text="PostgreSQL" android:padding="6dp" />
+                        <TextView android:text="Docker" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="CLI Tool" android:padding="6dp" />
+                        <TextView android:text="Python" android:padding="6dp" />
+                        <TextView android:text="Custom CLI" android:padding="6dp" />
+                        <TextView android:text="N/A" android:padding="6dp" />
+                        <TextView android:text="Runs locally" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Listings Microservice" android:padding="6dp" />
+                        <TextView android:text="Java" android:padding="6dp" />
+                        <TextView android:text="Spring Boot + MongoDB" android:padding="6dp" />
+                        <TextView android:text="MongoDB" android:padding="6dp" />
+                        <TextView android:text="Docker" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Android App" android:padding="6dp" />
+                        <TextView android:text="Kotlin" android:padding="6dp" />
+                        <TextView android:text="Android SDK + Retrofit" android:padding="6dp" />
+                        <TextView android:text="Local Storage" android:padding="6dp" />
+                        <TextView android:text="APK / Emulator" android:padding="6dp" />
+                    </TableRow>
+                </TableLayout>
+            </HorizontalScrollView>
+
+            <!-- Technologies Used Table Header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Technologies Used"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:paddingTop="24dp"
+                android:paddingBottom="8dp"
+                android:textColor="#000000" />
+
+            <!-- Technologies Used Table with Horizontal Scroll -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="horizontal">
+
+                <TableLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="8dp">
+
+                    <TableRow>
+                        <TextView android:text="Technology" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Purpose" android:textStyle="bold" android:padding="6dp" />
+                        <TextView android:text="Used In" android:textStyle="bold" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Django" android:padding="6dp" />
+                        <TextView android:text="Web framework for APIs and authentication" android:padding="6dp" />
+                        <TextView android:text="Authentication Microservice" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Docker" android:padding="6dp" />
+                        <TextView android:text="Containerization for services" android:padding="6dp" />
+                        <TextView android:text="All Microservices" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="SQL (PostgreSQL)" android:padding="6dp" />
+                        <TextView android:text="Stores authentication data" android:padding="6dp" />
+                        <TextView android:text="Authentication Microservice" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="MongoDB" android:padding="6dp" />
+                        <TextView android:text="Stores listing and review data" android:padding="6dp" />
+                        <TextView android:text="Listings Microservice" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Kotlin" android:padding="6dp" />
+                        <TextView android:text="Used to build Android app" android:padding="6dp" />
+                        <TextView android:text="Android App" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="Retrofit" android:padding="6dp" />
+                        <TextView android:text="Handles API calls in Android" android:padding="6dp" />
+                        <TextView android:text="Android App" android:padding="6dp" />
+                    </TableRow>
+
+                    <TableRow>
+                        <TextView android:text="GitLab" android:padding="6dp" />
+                        <TextView android:text="Version control and collaboration" android:padding="6dp" />
+                        <TextView android:text="Entire Project" android:padding="6dp" />
+                    </TableRow>
+                </TableLayout>
+            </HorizontalScrollView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

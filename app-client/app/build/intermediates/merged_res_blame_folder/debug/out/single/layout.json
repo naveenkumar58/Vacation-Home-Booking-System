@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_review_list.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_review_list.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/item_listing.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/item_listing.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/item_sort_option.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/item_sort_option.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_about.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_about.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_signup.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_signup.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/review_card.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/review_card.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_login.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/item_loading.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/item_loading.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_detail.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_detail.xml"
+    },
+    {
+        "merged": "com.example.airbnbclone.app-mergeDebugResources-52:/layout/activity_main.xml",
+        "source": "com.example.airbnbclone.app-main-55:/layout/activity_main.xml"
+    }
+]
